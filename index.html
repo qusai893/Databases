@@ -1,0 +1,286 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" id="meta-theme-color" content="#ffffff">
+  <meta name="description" content="مرجع دراسي تفاعلي شامل لمقرر قواعد البيانات يعمل دون اتصال بالإنترنت">
+  <title>مرجع قواعد البيانات</title>
+  <script>
+    (function () {
+      try {
+        var saved = window.localStorage.getItem('dbref_theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/overlays.css">
+  <link rel="stylesheet" href="css/diagrams.css">
+  <link rel="stylesheet" href="css/sql-lab.css">
+  <link rel="stylesheet" href="css/quiz-search.css">
+  <link rel="stylesheet" href="css/custom-select.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-str="skipToContent"></a>
+
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" focusable="false">
+            <ellipse cx="14" cy="7" rx="10" ry="4" class="brand-svg-stroke"></ellipse>
+            <path d="M4 7v7c0 2.2 4.5 4 10 4s10-1.8 10-4V7" class="brand-svg-stroke"></path>
+            <path d="M4 14v7c0 2.2 4.5 4 10 4s10-1.8 10-4v-7" class="brand-svg-stroke"></path>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-title" data-str="appTitle"></span>
+          <span class="brand-sub" data-str="appSubtitle"></span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button
+          type="button"
+          id="btn-open-search"
+          class="btn btn-ghost btn-sm search-trigger"
+          data-str-aria="searchOpenAria"
+        >
+          <span class="btn-icon-glyph" aria-hidden="true">⌕</span>
+          <span data-str="searchLabel"></span>
+          <kbd class="kbd-hint" dir="ltr">Ctrl+K</kbd>
+        </button>
+
+        <button
+          type="button"
+          id="btn-quick-lab"
+          class="btn btn-ghost btn-sm hide-xs"
+          data-str="navLab"
+        ></button>
+
+        <button
+          type="button"
+          id="btn-quick-quiz"
+          class="btn btn-ghost btn-sm hide-xs"
+          data-str="navQuiz"
+        ></button>
+
+        <button
+          type="button"
+          id="btn-theme-toggle"
+          class="btn btn-ghost btn-sm btn-theme"
+          aria-pressed="false"
+          data-str-aria="themeToggleAria"
+        >
+          <span id="theme-icon" class="btn-icon-glyph" aria-hidden="true">☾</span>
+          <span id="theme-label" class="hide-sm" data-str="themeDark"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="lesson-strip" class="lesson-strip" data-str-aria="lessonSelectorAria">
+    <div class="lesson-strip-inner">
+      <button
+        type="button"
+        id="strip-prev"
+        class="strip-scroll-btn"
+        data-str-aria="scrollStartAria"
+        hidden
+      >›</button>
+      <div id="lesson-track" class="lesson-track" role="tablist" data-str-aria="lessonsListAria"></div>
+      <button
+        type="button"
+        id="strip-next"
+        class="strip-scroll-btn"
+        data-str-aria="scrollEndAria"
+        hidden
+      >‹</button>
+    </div>
+    <div class="progress-rail" aria-hidden="true">
+      <div id="reading-progress" class="progress-fill"></div>
+    </div>
+  </nav>
+
+  <main id="main-content" class="workspace" tabindex="-1">
+    <section
+      id="panel-lecture"
+      class="mode-panel"
+      role="tabpanel"
+      data-panel="lecture"
+      data-str-aria="panelLectureAria"
+      aria-live="polite"
+    >
+      <div class="lecture-layout">
+        <aside id="toc-aside" class="toc-aside" data-str-aria="tocAria">
+          <details id="toc-details" class="toc-details" open>
+            <summary class="toc-summary" data-str="tocTitle"></summary>
+            <nav id="toc-list" class="toc-list"></nav>
+          </details>
+        </aside>
+        <article id="lecture-article" class="lecture-article">
+          <div class="state-box" id="initial-loading">
+            <div class="skeleton skeleton-title"></div>
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-line short"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section
+      id="panel-lab"
+      class="mode-panel"
+      role="tabpanel"
+      data-panel="lab"
+      data-str-aria="panelLabAria"
+      hidden
+    >
+      <div id="sql-lab-root" class="lab-root"></div>
+    </section>
+
+    <section
+      id="panel-quiz"
+      class="mode-panel"
+      role="tabpanel"
+      data-panel="quiz"
+      data-str-aria="panelQuizAria"
+      hidden
+    >
+      <div id="quiz-root" class="quiz-root"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-meta">
+        <span class="footer-title" data-str="footerTitle"></span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span class="badge badge-source" data-str="offlineReady"></span>
+        <span id="storage-status" class="badge badge-info" hidden></span>
+      </div>
+      <div class="footer-actions">
+        <span class="footer-shortcut" dir="ltr">Ctrl+K / Ctrl+Enter / Esc</span>
+        <button
+          type="button"
+          id="btn-reset-progress"
+          class="btn btn-ghost btn-sm"
+          data-str="resetProgress"
+        ></button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="search-dialog" class="dialog-backdrop" hidden>
+    <div
+      class="dialog-box dialog-search"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="search-dialog-title"
+      aria-describedby="search-dialog-desc"
+    >
+      <div class="dialog-header">
+        <div>
+          <h2 id="search-dialog-title" class="dialog-title" data-str="searchDialogTitle"></h2>
+          <p id="search-dialog-desc" class="dialog-desc" data-str="searchDialogDesc"></p>
+        </div>
+        <button
+          type="button"
+          id="btn-close-search"
+          class="btn btn-ghost btn-icon"
+          data-str-aria="closeDialogAria"
+        >×</button>
+      </div>
+      <div class="search-input-wrap">
+        <input
+          type="search"
+          id="global-search-input"
+          class="search-input"
+          autocomplete="off"
+          data-str-placeholder="searchPlaceholder"
+          data-str-aria="searchInputAria"
+        >
+        <span id="search-count" class="search-count" aria-live="polite"></span>
+      </div>
+      <div id="search-results" class="search-results" role="listbox"></div>
+    </div>
+  </div>
+
+  <div id="confirm-dialog" class="dialog-backdrop" hidden>
+    <div
+      class="dialog-box dialog-confirm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirm-dialog-title"
+      aria-describedby="confirm-dialog-desc"
+    >
+      <div class="dialog-header">
+        <h2 id="confirm-dialog-title" class="dialog-title" data-str="confirmTitle"></h2>
+        <button
+          type="button"
+          id="btn-confirm-close"
+          class="btn btn-ghost btn-icon"
+          data-str-aria="closeDialogAria"
+        >×</button>
+      </div>
+      <p id="confirm-dialog-desc" class="confirm-body"></p>
+      <div id="confirm-impact" class="dialog-impact" hidden></div>
+      <div class="dialog-actions">
+        <button type="button" id="btn-confirm-cancel" class="btn btn-ghost" data-str="cancel"></button>
+        <button type="button" id="btn-confirm-ok" class="btn btn-danger" data-str="confirmAction"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="js/core/namespace.js"></script>
+  <script defer src="js/core/storage.js"></script>
+  <script defer src="js/core/theme.js"></script>
+  <script defer src="js/core/tx-manager.js"></script>
+  <script defer src="js/data/strings.js"></script>
+  <script defer src="js/data/seed-store.js"></script>
+  <script defer src="js/data/seed-db.js"></script>
+  <script defer src="js/sql/diagnostics.js"></script>
+  <script defer src="js/sql/lexer.js"></script>
+  <script defer src="js/sql/parser-ddl.js"></script>
+  <script defer src="js/sql/parser-dml.js"></script>
+  <script defer src="js/sql/parser-select.js"></script>
+  <script defer src="js/sql/evaluator-expr.js"></script>
+  <script defer src="js/sql/evaluator-select.js"></script>
+  <script defer src="js/sql/evaluator-dml.js"></script>
+  <script defer src="js/sql/engine.js"></script>
+  <script defer src="js/sql/highlighter.js"></script>
+  <script defer src="js/sql/formatter.js"></script>
+  <script defer src="js/data/sql-exercises.js"></script>
+  <script defer src="js/data/lec01-intro.js"></script>
+  <script defer src="js/data/lec02-erd.js"></script>
+  <script defer src="js/data/lec03-schema.js"></script>
+  <script defer src="js/data/lec04-ddl.js"></script>
+  <script defer src="js/data/lec05-dml-dql.js"></script>
+  <script defer src="js/data/lec06-aggregates.js"></script>
+  <script defer src="js/data/lec07-joins.js"></script>
+  <script defer src="js/data/quiz-bank-a.js"></script>
+  <script defer src="js/data/quiz-bank-b.js"></script>
+  <script defer src="js/components/svg-models.js"></script>
+  <script defer src="js/components/svg-case-studies.js"></script>
+  <script defer src="js/components/lecture-renderer.js"></script>
+  <script defer src="js/components/join-visualizer.js"></script>
+  <script defer src="js/components/nav-controller.js"></script>
+  <script defer src="js/components/search-engine.js"></script>
+  <script defer src="js/components/quiz-runner.js"></script>
+  <script defer src="js/components/sql-results-view.js"></script>
+  <script defer src="js/components/sql-lab-ui.js"></script>
+  <script defer src="js/components/custom-select.js"></script>
+  <script defer src="js/components/query-builder.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+﻿/* Page shell, utility topbar, sticky lesson selector & responsive workspace */
+
+.topbar {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  min-height: var(--topbar-h);
+}
+
+.topbar-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-border);
+  flex-shrink: 0;
+}
+
+.brand-svg-stroke {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  min-width: 0;
+}
+
+.brand-title {
+  font-size: clamp(0.95rem, 0.88rem + 0.35vw, 1.08rem);
+  font-weight: 700;
+  color: var(--color-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-sub {
+  font-size: var(--text-xs);
+  color: var(--color-ink-soft);
+  white-space: nowrap;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 0 0 auto;
+}
+
+.topbar-actions .btn[aria-current="page"] {
+  background-color: var(--color-accent-soft);
+  border-color: var(--color-accent-border);
+  color: var(--color-accent);
+}
+
+/* Sticky Lesson Selector */
+.lesson-strip {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background-color: var(--color-glass-bar);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lesson-strip-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--strip-h);
+}
+
+.lesson-track {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 2px;
+  overscroll-behavior-x: contain;
+}
+
+.lesson-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  min-height: 38px;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-ui),
+              border-color var(--dur-fast) var(--ease-ui),
+              color var(--dur-fast) var(--ease-ui),
+              transform var(--dur-fast) var(--ease-ui);
+}
+
+.lesson-pill:hover {
+  border-color: var(--color-accent-border);
+  color: var(--color-ink);
+  background-color: var(--color-surface-elevated);
+}
+
+.lesson-pill:active {
+  transform: translateY(1px);
+}
+
+.lesson-pill[aria-selected="true"] {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  box-shadow: var(--shadow-btn-primary);
+}
+
+.lesson-pill-mode {
+  border-style: dashed;
+  border-color: var(--color-border-strong);
+}
+
+.lesson-pill-mode[aria-selected="true"] {
+  border-style: solid;
+}
+
+.pill-check {
+  font-size: var(--text-xs);
+  opacity: 0.92;
+}
+
+.strip-scroll-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-size: var(--text-lg);
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--dur-fast) var(--ease-ui),
+              border-color var(--dur-fast) var(--ease-ui);
+}
+
+.strip-scroll-btn:hover {
+  background-color: var(--color-accent-soft);
+  border-color: var(--color-accent-border);
+}
+
+.progress-rail {
+  height: 3px;
+  background-color: transparent;
+  width: 100%;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background-color: var(--color-accent);
+  transition: width var(--dur-med) var(--ease-ui);
+}
+
+/* Main Workspace & Panel Entry Motion */
+.workspace {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) var(--space-12);
+  min-height: calc(100vh - var(--topbar-h) - var(--strip-h) - 80px);
+}
+
+@keyframes dbrefPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mode-panel:not([hidden]) {
+  animation: dbrefPanelIn var(--dur-med) var(--ease-ui);
+}
+
+.lecture-layout {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.toc-aside {
+  position: sticky;
+  top: calc(var(--strip-h) + var(--space-5));
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-sm);
+  max-height: calc(100vh - var(--strip-h) - var(--space-8));
+  overflow-y: auto;
+}
+
+.toc-summary {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-ink);
+  cursor: pointer;
+  list-style: none;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-2);
+}
+
+.toc-summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.toc-link {
+  flex: 0 0 auto;
+  display: block;
+  overflow-wrap: anywhere;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-xs);
+  border-inline-start: 2px solid transparent;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  transition: background-color var(--dur-fast) var(--ease-ui),
+              color var(--dur-fast) var(--ease-ui),
+              border-color var(--dur-fast) var(--ease-ui);
+}
+
+.toc-link:hover {
+  background-color: var(--color-surface-alt);
+  color: var(--color-ink);
+}
+
+.toc-link.is-active {
+  border-inline-start-color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.lecture-article {
+  min-width: 0;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Responsive Breakpoints (prevents 320px truncation & 441-720px topbar overflow) */
+@media (max-width: 1024px) {
+  .lecture-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+  .toc-aside {
+    position: static;
+    max-height: none;
+  }
+  .lecture-article {
+    padding: var(--space-6);
+  }
+}
+
+@media (max-width: 900px) {
+  .hide-xs {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .brand-sub,
+  .kbd-hint,
+  .hide-sm {
+    display: none;
+  }
+  .btn-theme {
+    min-width: var(--touch-min);
+    min-height: var(--touch-min);
+    padding: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .topbar-inner {
+    padding: var(--space-2) var(--space-3);
+    gap: var(--space-2);
+  }
+  .brand-group {
+    gap: var(--space-2);
+  }
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+  .topbar-actions {
+    gap: var(--space-1);
+  }
+  .lesson-strip-inner {
+    padding: var(--space-2) var(--space-3);
+    gap: var(--space-1);
+  }
+  .lesson-pill {
+    min-height: var(--touch-min);
+    padding: var(--space-2) var(--space-3);
+  }
+  .strip-scroll-btn {
+    width: var(--touch-min);
+    height: var(--touch-min);
+  }
+  .workspace {
+    padding: var(--space-4) var(--space-3) var(--space-10);
+  }
+  .lecture-article {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+  }
+}
+
+@media (max-width: 360px) {
+  .topbar-inner {
+    padding-inline: var(--space-2);
+  }
+  .search-trigger {
+    padding-inline: var(--space-2);
+  }
+}

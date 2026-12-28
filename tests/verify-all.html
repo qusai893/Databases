@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التحقق الشامل — مرجع قواعد البيانات</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/overlays.css">
+</head>
+<body>
+  <main class="workspace verify-main">
+    <h1>لوحة التحقق الشامل (Offline)</h1>
+    <p>تشغّل هذه الصفحة اختبارات محرك SQL والبحث وبنك الأسئلة ومقاطع المحاضرات القابلة للتنفيذ مباشرة داخل المتصفح دون خادم.</p>
+    <p><a href="../index.html" class="btn btn-primary btn-sm">العودة للمرجع</a></p>
+    <div id="verify-summary" class="callout callout-info">جارٍ تشغيل الاختبارات...</div>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>الحالة</th><th>الاختبار</th><th>التفاصيل</th></tr></thead>
+        <tbody id="verify-rows"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script defer src="../js/core/namespace.js"></script>
+  <script defer src="../js/core/storage.js"></script>
+  <script defer src="../js/core/tx-manager.js"></script>
+  <script defer src="../js/data/strings.js"></script>
+  <script defer src="../js/data/seed-store.js"></script>
+  <script defer src="../js/data/seed-db.js"></script>
+  <script defer src="../js/sql/diagnostics.js"></script>
+  <script defer src="../js/sql/lexer.js"></script>
+  <script defer src="../js/sql/parser-ddl.js"></script>
+  <script defer src="../js/sql/parser-dml.js"></script>
+  <script defer src="../js/sql/parser-select.js"></script>
+  <script defer src="../js/sql/evaluator-expr.js"></script>
+  <script defer src="../js/sql/evaluator-select.js"></script>
+  <script defer src="../js/sql/evaluator-dml.js"></script>
+  <script defer src="../js/sql/engine.js"></script>
+  <script defer src="../js/sql/highlighter.js"></script>
+  <script defer src="../js/sql/formatter.js"></script>
+  <script defer src="../js/data/sql-exercises.js"></script>
+  <script defer src="../js/data/lec01-intro.js"></script>
+  <script defer src="../js/data/lec02-erd.js"></script>
+  <script defer src="../js/data/lec03-schema.js"></script>
+  <script defer src="../js/data/lec04-ddl.js"></script>
+  <script defer src="../js/data/lec05-dml-dql.js"></script>
+  <script defer src="../js/data/lec06-aggregates.js"></script>
+  <script defer src="../js/data/lec07-joins.js"></script>
+  <script defer src="../js/data/quiz-bank-a.js"></script>
+  <script defer src="../js/data/quiz-bank-b.js"></script>
+  <script defer src="../js/components/search-engine.js"></script>
+  <script defer src="../js/components/quiz-runner.js"></script>
+  <script defer src="test-sql-engine.js"></script>
+  <script defer src="test-search-quiz.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      var sqlRes = window.DBRef.runSqlUnitTests();
+      var intRes = window.DBRef.runIntegrityTests();
+      var all = sqlRes.concat(intRes);
+      var failed = all.filter(function (r) { return !r.ok; });
+      var sum = document.getElementById('verify-summary');
+      sum.className = 'callout ' + (failed.length ? 'callout-danger' : 'callout-success');
+      sum.textContent = 'المجموع: ' + all.length + ' | ناجح: ' + (all.length - failed.length) + ' | فاشل: ' + failed.length;
+      var tbody = document.getElementById('verify-rows');
+      all.forEach(function (r) {
+        var tr = document.createElement('tr');
+        var tdS = document.createElement('td'); tdS.textContent = r.ok ? '✓ PASS' : '✗ FAIL';
+        var tdN = document.createElement('td'); tdN.textContent = r.name;
+        var tdE = document.createElement('td'); tdE.textContent = r.error || '-';
+        tr.appendChild(tdS); tr.appendChild(tdN); tr.appendChild(tdE);
+        tbody.appendChild(tr);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+﻿/* Semantic theme-aware SVG diagrams, Zoom Modal & Interactive JOIN Visualizer */
+
+.diagram-figure {
+  margin: var(--space-5) 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-elevated);
+  overflow: hidden;
+}
+
+.diagram-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-surface-alt);
+}
+
+.diagram-scroll-hint {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.diagram-scroll {
+  width: 100%;
+  overflow-x: auto;
+  padding: var(--space-4);
+  overscroll-behavior-x: contain;
+}
+
+.diagram-svg {
+  display: block;
+  margin: 0 auto;
+  min-width: 560px;
+  max-width: 100%;
+  height: auto;
+}
+
+.diagram-caption {
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface-alt);
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.diagram-modal-box {
+  width: min(980px, 100%);
+}
+
+.diagram-zoom-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-elevated);
+}
+
+.diagram-zoom-body .diagram-svg {
+  min-width: 680px;
+}
+
+/* SVG Semantic Classes (follow tokens automatically in Dark Mode) */
+.svg-node {
+  fill: var(--color-surface);
+  stroke: var(--color-accent);
+  stroke-width: 1.8;
+}
+
+.svg-node-alt {
+  fill: var(--color-accent-soft);
+  stroke: var(--color-accent);
+  stroke-width: 1.8;
+}
+
+.svg-node-weak {
+  fill: var(--color-warning-soft);
+  stroke: var(--color-warning);
+  stroke-width: 1.8;
+}
+
+.svg-rel {
+  fill: var(--color-info-soft);
+  stroke: var(--color-info);
+  stroke-width: 1.8;
+}
+
+.svg-attr {
+  fill: var(--color-surface);
+  stroke: var(--color-border-strong);
+  stroke-width: 1.6;
+}
+
+.svg-attr-key {
+  fill: var(--color-accent-soft);
+  stroke: var(--color-accent);
+  stroke-width: 1.8;
+}
+
+.svg-attr-multi {
+  fill: var(--color-surface);
+  stroke: var(--color-success);
+  stroke-width: 1.6;
+}
+
+.svg-attr-derived {
+  fill: var(--color-surface);
+  stroke: var(--color-info);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+}
+
+.svg-edge {
+  fill: none;
+  stroke: var(--color-ink-muted);
+  stroke-width: 1.6;
+}
+
+.svg-edge-accent {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+.svg-edge-dashed {
+  fill: none;
+  stroke: var(--color-warning);
+  stroke-width: 1.8;
+  stroke-dasharray: 5 4;
+}
+
+.svg-label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--color-ink);
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.svg-label-sm {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  fill: var(--color-ink-muted);
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.svg-label-key {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--color-accent);
+  text-anchor: middle;
+  dominant-baseline: middle;
+  text-decoration: underline;
+}
+
+.svg-mono {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  fill: var(--color-ink);
+  direction: ltr;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+/* Interactive JOIN Visualizer */
+.join-viz {
+  margin: var(--space-5) 0;
+  border: 1px solid var(--color-accent-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-elevated);
+  padding: var(--space-4);
+}
+
+.join-viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.join-tab {
+  min-height: 38px;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  direction: ltr;
+  transition: background-color var(--dur-fast) var(--ease-ui), border-color var(--dur-fast) var(--ease-ui), color var(--dur-fast) var(--ease-ui);
+}
+
+.join-tab:hover {
+  border-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+.join-tab[aria-pressed="true"] {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  box-shadow: var(--shadow-btn-primary);
+}
+
+.join-viz-body {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.join-venn-box {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  text-align: center;
+}
+
+.venn-circle-outline { fill: none; stroke: var(--color-border-strong); stroke-width: 2; }
+.venn-fill-left { fill: var(--color-viz-left); opacity: 0.48; }
+.venn-fill-right { fill: var(--color-viz-right); opacity: 0.48; }
+.venn-fill-mid { fill: var(--color-viz-match); opacity: 0.72; }
+.venn-dim { opacity: 0.08; }
+
+.join-summary { font-size: var(--text-sm); color: var(--color-ink); margin-bottom: var(--space-3); }
+.row-matched td:first-child::before { content: "● "; color: var(--color-viz-match); }
+.row-unmatched td { background-color: var(--color-warning-soft) !important; }
+.row-unmatched td:first-child::before { content: "◐ "; color: var(--color-warning); }
+
+@media (max-width: 780px) {
+  .join-viz-body { grid-template-columns: minmax(0, 1fr); }
+  .diagram-svg { min-width: 580px; }
+}
+
+@media (max-width: 680px) {
+  .join-tab { min-height: var(--touch-min); }
+}
